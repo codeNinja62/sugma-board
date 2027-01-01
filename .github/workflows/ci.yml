@@ -58,7 +58,7 @@ jobs:
           if ((State) -ne "$before False") { throw "uninstalling left the keyboard changed: $(State)" }
           foreach ($left in $app, $link, "$env:APPDATA\MagicKeyboard") { if (Test-Path $left) { throw "left behind: $left" } }
           if ((Get-ItemProperty HKCU:\Software\Microsoft\Windows\CurrentVersion\Run -ErrorAction SilentlyContinue).MagicKeyboard) { throw 'left behind: Start with Windows' }
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         if: matrix.python == '3.13'
         with:
           name: SugmaBoardSetup
